@@ -311,17 +311,6 @@
         doc.setFontSize(17);
         doc.text(`LKR ${money(voucher.amount)}`, pageW - margin - 7, y + 19, { align: 'right' });
 
-        y += 62;
-        doc.setDrawColor(130, 145, 139);
-        doc.setLineWidth(0.35);
-        doc.line(margin + 4, y, margin + 67, y);
-        doc.line(pageW - margin - 67, y, pageW - margin - 4, y);
-        doc.setTextColor(...muted);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        doc.text('Prepared / Employee Signature', margin + 35.5, y + 6, { align: 'center' });
-        doc.text('Approved By', pageW - margin - 35.5, y + 6, { align: 'center' });
-
         doc.setDrawColor(...gold);
         doc.setLineWidth(0.8);
         doc.line(margin, 278, pageW - margin, 278);
