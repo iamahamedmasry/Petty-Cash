@@ -4,98 +4,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Expense Submission</title>
+
+<title>IBH Petty Cash | Expense Submission</title>
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
 body {
-    background: #f3f5f9;
     min-height: 100vh;
+    background: #f1f5f9;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding: 20px;
 }
 
 .container {
-    background: white;
+    background: #ffffff;
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     padding: 30px;
     border-radius: 16px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
 }
 
-.header {
+.logo {
     text-align: center;
     margin-bottom: 25px;
 }
 
-.header h2 {
-    color: #172554;
+.logo h1 {
+    color: #0f7a4a;
+    font-size: 25px;
     margin-bottom: 8px;
 }
 
-.header p {
+.logo p {
     color: #64748b;
-    font-size: 14px;
+    font-size: 13px;
+}
+
+.logo .tag {
+    display: inline-block;
+    background: #e7f5ec;
+    color: #0f7a4a;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 18px;
 }
 
 label {
     display: block;
-    margin: 17px 0 8px;
+    font-size: 14px;
     font-weight: 600;
     color: #334155;
-    font-size: 14px;
+    margin-bottom: 8px;
 }
 
 input, select, textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
     font-size: 15px;
+    background: #fff;
     outline: none;
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: #2563eb;
+    border-color: #0f7a4a;
+    box-shadow: 0 0 0 3px rgba(15,122,74,0.08);
 }
 
 textarea {
     resize: vertical;
-    min-height: 90px;
+    min-height: 95px;
+}
+
+.amount-box {
+    position: relative;
+}
+
+.amount-box span {
+    position: absolute;
+    left: 13px;
+    top: 14px;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.amount-box input {
+    padding-left: 55px;
 }
 
 button {
     width: 100%;
-    background: #16a34a;
-    color: white;
     border: none;
-    padding: 15px;
-    border-radius: 8px;
+    border-radius: 9px;
+    background: #0f7a4a;
+    color: white;
     font-size: 16px;
     font-weight: bold;
+    padding: 15px;
     cursor: pointer;
-    margin-top: 24px;
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #15803d;
+    background: #0b613a;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.note {
+    text-align: center;
+    margin-top: 18px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .footer {
     text-align: center;
+    margin-top: 22px;
     font-size: 12px;
     color: #94a3b8;
-    margin-top: 20px;
 }
+
+.footer strong {
+    color: #0f7a4a;
+}
+
 </style>
 </head>
 
@@ -103,96 +156,127 @@ button:hover {
 
 <div class="container">
 
-    <div class="header">
-        <h2>Expense Submission</h2>
-        <p>Submit your expense details through WhatsApp</p>
+    <div class="logo">
+        <h1>IBH Petty Cash</h1>
+        <p>Expense Submission System</p>
+        <span class="tag">PETTY CASH REQUEST</span>
     </div>
 
     <form id="expenseForm">
 
-        <label for="name">Your Name</label>
-        <input
-            type="text"
-            id="name"
-            placeholder="Enter your name"
-            required
-        >
+        <div class="form-group">
+            <label for="employee">Employee Name *</label>
+            <input
+                type="text"
+                id="employee"
+                placeholder="Enter your name"
+                required
+            >
+        </div>
 
-        <label for="purpose">Purpose</label>
-        <select id="purpose" required>
-            <option value="">Select Purpose</option>
-            <option value="Transport">Transport</option>
-            <option value="Meals">Meals</option>
-            <option value="Maintenance">Maintenance</option>
-            <option value="Others">Others</option>
-        </select>
+        <div class="form-group">
+            <label for="purpose">Purpose *</label>
+            <select id="purpose" required>
+                <option value="">Select Purpose</option>
+                <option value="Transport">Transport</option>
+                <option value="Meals">Meals</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Others">Others</option>
+            </select>
+        </div>
 
-        <label for="details">Purpose Details</label>
-        <textarea
-            id="details"
-            placeholder="What is it for? e.g. Three-wheeler to the bank and back"
-            required
-        ></textarea>
+        <div class="form-group">
+            <label for="details">Purpose Details *</label>
+            <textarea
+                id="details"
+                placeholder="What is it for? e.g. Three-wheeler to the bank and back"
+                required
+            ></textarea>
+        </div>
 
-        <label for="amount">Amount (LKR)</label>
-        <input
-            type="number"
-            id="amount"
-            placeholder="e.g. 1500"
-            min="1"
-            step="0.01"
-            required
-        >
+        <div class="form-group">
+            <label for="amount">Amount (LKR) *</label>
+            <div class="amount-box">
+                <span>LKR</span>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="1500"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+        </div>
 
-        <button type="submit">
+        <button type="submit" id="submitBtn">
             Send via WhatsApp
         </button>
 
     </form>
 
+    <div class="note">
+        Please verify your expense details before submitting.
+        WhatsApp will open with your prepared message.
+    </div>
+
     <div class="footer">
-        Expense Management System
+        <strong>IBH.lk</strong> | Petty Cash Management
     </div>
 
 </div>
 
 <script>
+
 const whatsappNumber = "94772618973";
 
 document.getElementById("expenseForm")
-.addEventListener("submit", function(e) {
+.addEventListener("submit", function(event) {
 
-    e.preventDefault();
+    event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
+    const employee = document.getElementById("employee").value.trim();
     const purpose = document.getElementById("purpose").value;
     const details = document.getElementById("details").value.trim();
-    const amount = document.getElementById("amount").value;
+    const amount = Number(document.getElementById("amount").value);
 
-    if (!name || !purpose || !details || !amount ||
-        Number(amount) <= 0) {
-        alert("Please enter valid expense details.");
+    if (!employee || !purpose || !details || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please complete all fields with valid information.");
         return;
     }
 
-    const message =
-`*EXPENSE SUBMISSION*
+    const formattedAmount = amount.toLocaleString("en-LK", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 
-*Name:* ${name}
+    const message = `
+*IBH PETTY CASH - EXPENSE SUBMISSION*
+
+--------------------------------
+
+*Employee Name:* ${employee}
 
 *Purpose:* ${purpose}
 
 *Purpose Details:* ${details}
 
-*Amount:* LKR ${Number(amount).toLocaleString("en-LK")}`;
+*Amount:* LKR ${formattedAmount}
+
+--------------------------------
+Submitted through IBH Petty Cash Website.
+`;
 
     const whatsappURL =
-        "https://wa.me/" + whatsappNumber +
-        "?text=" + encodeURIComponent(message);
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
 
 });
+
 </script>
 
 </body>
